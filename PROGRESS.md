@@ -54,5 +54,35 @@ What was verified by manual inspection:
 - patients.csv is current-state (e.g. DEATHDATE), which can leak future
   information when reconstructing an earlier encounter.
 
-Note: the dataset is the published 100-patient Synthea sample; we have not
-recounted the patient rows independently.
+Note: patients.csv actually contains 118 patients and 6,886 encounters; the
+download is labelled as a 100-patient sample.
+
+## Context definitions (Step 2 input)
+
+### Primary problem (b) - solid
+Priority rule:
+1. REASONCODE when present.
+2. Else a condition at the encounter (disorder > finding > situation, then
+   same-day START, latest START, file order).
+3. Else the encounter CODE/DESCRIPTION.
+
+Every context carries flags: problem_source (reason/condition/encounter),
+problem_kind (disorder/finding/procedure/regime-therapy/situation),
+confidence (high/medium/low), ambiguous, reason_is_clinical.
+
+Evidence: 4,240 / 6,886 encounters have a reason; 1,925 more have conditions;
+721 fall back to the encounter code. Rejected alternatives: Service derived
+from the problem domain (couples s to b), the latest active chronic condition
+as b, and always using the encounter code.
+
+### Service (s) - a proxy, less solid
+Service := ENCOUNTERCLASS (ambulatory, wellness, outpatient, urgentcare,
+emergency, inpatient, virtual, snf, hospice), with a parent grouping for
+sharing: ambulatory = {ambulatory, wellness, outpatient}; acute unscheduled =
+{emergency, urgentcare}; hospital/post-acute = {inpatient, snf, hospice};
+telehealth = {virtual}.
+
+This does not fully correspond to the original plan, where s was a clinician
+specialty: all 283 Synthea providers have SPECIALITY = GENERAL PRACTICE, so
+Synthea offers no specialty variation. Treat Service as a care-setting proxy
+and record the limitation.

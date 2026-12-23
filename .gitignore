@@ -6,6 +6,9 @@ thesis.txt
 # Local dataset (keep on disk, not in the repo)
 synthea/
 
+# Personal progress scratch file
+prog_for_me.txt
+
 # Python / tooling leftovers
 __pycache__/
 *.pyc
