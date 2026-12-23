@@ -53,6 +53,17 @@ EXPORT_TABLES = [
     "etl_manifest",
 ]
 
+# Parent tables first, so foreign keys are satisfied during the COPY.
+POSTGRES_TABLES = [
+    "patient",
+    "encounter",
+    "claim",
+    "claim_line",
+    "clinical_item",
+    "concept",
+    "etl_manifest",
+]
+
 
 # ---------------------------------------------------------------------------
 # Small helpers
@@ -449,6 +460,51 @@ def export_parquet(con: duckdb.DuckDBPyConnection, out_dir: Path) -> None:
         )
 
 
+def push_postgres(
+    con: duckdb.DuckDBPyConnection, schema_path: Path, dsn: str
+) -> None:
+    """Copy the canonical tables from DuckDB into PostgreSQL.
+
+    The password is never passed here: libpq reads it from pgpass / the
+    environment. The target schema is recreated from etl/schema.sql.
+    """
+    import csv
+    import io
+
+    import psycopg
+
+    batch_size = 10_000
+
+    with psycopg.connect(dsn) as pg:
+        with pg.cursor() as cur:
+            cur.execute("DROP SCHEMA IF EXISTS ictr CASCADE")
+            cur.execute(schema_path.read_text(encoding="utf-8"))
+
+            for table in POSTGRES_TABLES:
+                duck_cur = con.execute(f"SELECT * FROM ictr.{table}")
+                columns = [desc[0] for desc in duck_cur.description]
+                column_list = ", ".join(columns)
+                copy_sql = (
+                    f"COPY ictr.{table} ({column_list}) "
+                    "FROM STDIN WITH (FORMAT CSV, NULL '\\N')"
+                )
+                with cur.copy(copy_sql) as copy:
+                    buffer = io.StringIO()
+                    writer = csv.writer(buffer, lineterminator="\n")
+                    while True:
+                        rows = duck_cur.fetchmany(batch_size)
+                        if not rows:
+                            break
+                        writer.writerows(
+                            [r"\N" if value is None else value for value in row]
+                            for row in rows
+                        )
+                        copy.write(buffer.getvalue())
+                        buffer.seek(0)
+                        buffer.truncate(0)
+        pg.commit()
+
+
 # ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
@@ -459,6 +515,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--schema", default="etl/schema.sql", help="DDL file")
     parser.add_argument(
         "--parquet-dir", default=None, help="optional Parquet export directory"
+    )
+    parser.add_argument(
+        "--postgres-dsn",
+        default=None,
+        help="optional libpq DSN; when set, also copy the tables into PostgreSQL",
     )
     args = parser.parse_args(argv)
 
@@ -492,6 +553,10 @@ def main(argv: list[str] | None = None) -> int:
         if args.parquet_dir:
             export_parquet(con, Path(args.parquet_dir))
             print(f"exported Parquet to {args.parquet_dir}")
+
+        if args.postgres_dsn:
+            push_postgres(con, Path(args.schema), args.postgres_dsn)
+            print("loaded canonical tables into PostgreSQL")
     finally:
         con.close()
 

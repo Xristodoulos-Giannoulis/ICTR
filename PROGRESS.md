@@ -89,8 +89,9 @@ and record the limitation.
 
 ## Step 2 - ETL
 
-Status: loader and quality report working on DuckDB; the PostgreSQL load is
-pending database credentials.
+Status: loader and quality report working; the canonical tables are loaded
+into DuckDB and into PostgreSQL (`ictr` database, 150 MB, counts verified,
+0 orphan clinical items).
 
 Artifacts:
 - etl/schema.sql - canonical DDL (7 tables)

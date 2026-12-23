@@ -1,6 +1,6 @@
 # Data quality report
 
-- Generated: 2026-12-23 11:31:11Z
+- Generated: 2026-12-23 11:44:29Z
 - Database: `ictr_local.duckdb`
 - Checks: 42 (PASS 16, FAIL 2, INFO 24)
 
