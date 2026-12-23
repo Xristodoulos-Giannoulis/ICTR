@@ -1,0 +1,10 @@
+# Thesis drafts and the PDF build source (kept locally, not in the repo)
+ICTR_Thesis_Discussion.pdf
+make_ictr_pdf.py
+thesis.txt
+
+# Python / tooling leftovers
+__pycache__/
+*.pyc
+.venv/
+.env
