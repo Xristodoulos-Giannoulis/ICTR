@@ -86,3 +86,32 @@ This does not fully correspond to the original plan, where s was a clinician
 specialty: all 283 Synthea providers have SPECIALITY = GENERAL PRACTICE, so
 Synthea offers no specialty variation. Treat Service as a care-setting proxy
 and record the limitation.
+
+## Step 2 - ETL
+
+Status: loader and quality report working on DuckDB; the PostgreSQL load is
+pending database credentials.
+
+Artifacts:
+- etl/schema.sql - canonical DDL (7 tables)
+- etl/load.py - Synthea CSV -> canonical tables, manifest, optional Parquet
+- etl/quality_checks.sql - 42 checks
+- etl/quality_report.py - writes reports/data_quality.md and .json
+
+First run on Synthea:
+- 118 patients, 6,886 encounters
+- 141,112 clinical items: 94,255 observations, 18,878 procedures,
+  12,227 imaging studies, 4,686 medications, 4,453 conditions, 3,590 supplies,
+  1,753 immunizations, 744 devices, 387 care plans, 139 allergies
+- 11,572 claims, 133,264 claim lines
+- Quality report: 42 checks, 16 PASS, 2 FAIL, 24 INFO
+
+Known raw-data anomalies (loaded as-is, not corrected):
+- 5 medication rows with STOP before START
+- 22 claim lines with TODATE before FROMDATE
+
+Observations relevant to reconstruction:
+- 3,249 observations have no encounter.
+- 8,310 items start before their encounter; 8,546 start after its STOP.
+  encounter.stop_ts is therefore not a reliable event cutoff.
+- 8,569 items are date-only; 80.66% of items have an open STOP.

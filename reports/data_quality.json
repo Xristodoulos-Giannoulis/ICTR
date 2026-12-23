@@ -1,0 +1,384 @@
+{
+  "generated_at": "2026-12-23 11:31:11Z",
+  "database": "C:\\Users\\xnatu\\Desktop\\Mathimata\\Thesis\\ictr_local.duckdb",
+  "checks": [
+    {
+      "category": "domain",
+      "check_name": "invalid timestamp precision",
+      "severity": "fail",
+      "status": "PASS",
+      "metric_value": 0.0,
+      "unit": "rows",
+      "details": null
+    },
+    {
+      "category": "integrity",
+      "check_name": "claim patient != encounter patient",
+      "severity": "fail",
+      "status": "PASS",
+      "metric_value": 0.0,
+      "unit": "rows",
+      "details": null
+    },
+    {
+      "category": "integrity",
+      "check_name": "item patient != encounter patient",
+      "severity": "fail",
+      "status": "PASS",
+      "metric_value": 0.0,
+      "unit": "rows",
+      "details": null
+    },
+    {
+      "category": "integrity",
+      "check_name": "orphan claim lines (claim)",
+      "severity": "fail",
+      "status": "PASS",
+      "metric_value": 0.0,
+      "unit": "rows",
+      "details": null
+    },
+    {
+      "category": "integrity",
+      "check_name": "orphan claims (encounter)",
+      "severity": "fail",
+      "status": "PASS",
+      "metric_value": 0.0,
+      "unit": "rows",
+      "details": null
+    },
+    {
+      "category": "integrity",
+      "check_name": "orphan claims (patient)",
+      "severity": "fail",
+      "status": "PASS",
+      "metric_value": 0.0,
+      "unit": "rows",
+      "details": null
+    },
+    {
+      "category": "integrity",
+      "check_name": "orphan clinical items (encounter)",
+      "severity": "fail",
+      "status": "PASS",
+      "metric_value": 0.0,
+      "unit": "rows",
+      "details": null
+    },
+    {
+      "category": "integrity",
+      "check_name": "orphan clinical items (patient)",
+      "severity": "fail",
+      "status": "PASS",
+      "metric_value": 0.0,
+      "unit": "rows",
+      "details": null
+    },
+    {
+      "category": "integrity",
+      "check_name": "orphan encounters (patient)",
+      "severity": "fail",
+      "status": "PASS",
+      "metric_value": 0.0,
+      "unit": "rows",
+      "details": null
+    },
+    {
+      "category": "temporal",
+      "check_name": "claim lines to < from",
+      "severity": "fail",
+      "status": "FAIL",
+      "metric_value": 22.0,
+      "unit": "rows",
+      "details": null
+    },
+    {
+      "category": "temporal",
+      "check_name": "encounters stop < start",
+      "severity": "fail",
+      "status": "PASS",
+      "metric_value": 0.0,
+      "unit": "rows",
+      "details": null
+    },
+    {
+      "category": "temporal",
+      "check_name": "items stop < start",
+      "severity": "fail",
+      "status": "FAIL",
+      "metric_value": 5.0,
+      "unit": "rows",
+      "details": null
+    },
+    {
+      "category": "uniqueness",
+      "check_name": "duplicate claim ids",
+      "severity": "fail",
+      "status": "PASS",
+      "metric_value": 0.0,
+      "unit": "groups",
+      "details": null
+    },
+    {
+      "category": "uniqueness",
+      "check_name": "duplicate claim line ids",
+      "severity": "fail",
+      "status": "PASS",
+      "metric_value": 0.0,
+      "unit": "groups",
+      "details": null
+    },
+    {
+      "category": "uniqueness",
+      "check_name": "duplicate clinical item ids",
+      "severity": "fail",
+      "status": "PASS",
+      "metric_value": 0.0,
+      "unit": "groups",
+      "details": null
+    },
+    {
+      "category": "uniqueness",
+      "check_name": "duplicate encounter ids",
+      "severity": "fail",
+      "status": "PASS",
+      "metric_value": 0.0,
+      "unit": "groups",
+      "details": null
+    },
+    {
+      "category": "uniqueness",
+      "check_name": "duplicate patient ids",
+      "severity": "fail",
+      "status": "PASS",
+      "metric_value": 0.0,
+      "unit": "groups",
+      "details": null
+    },
+    {
+      "category": "uniqueness",
+      "check_name": "duplicate source rows",
+      "severity": "fail",
+      "status": "PASS",
+      "metric_value": 0.0,
+      "unit": "groups",
+      "details": null
+    },
+    {
+      "category": "completeness",
+      "check_name": "clinical item date-only",
+      "severity": "info",
+      "status": "INFO",
+      "metric_value": 8569.0,
+      "unit": "rows",
+      "details": null
+    },
+    {
+      "category": "completeness",
+      "check_name": "clinical item missing encounter",
+      "severity": "info",
+      "status": "INFO",
+      "metric_value": 2.3,
+      "unit": "%",
+      "details": null
+    },
+    {
+      "category": "completeness",
+      "check_name": "clinical item open stop",
+      "severity": "info",
+      "status": "INFO",
+      "metric_value": 80.66,
+      "unit": "%",
+      "details": null
+    },
+    {
+      "category": "completeness",
+      "check_name": "encounter reason coverage",
+      "severity": "info",
+      "status": "INFO",
+      "metric_value": 61.57,
+      "unit": "%",
+      "details": null
+    },
+    {
+      "category": "completeness",
+      "check_name": "observation missing value",
+      "severity": "info",
+      "status": "INFO",
+      "metric_value": 0.0,
+      "unit": "%",
+      "details": null
+    },
+    {
+      "category": "distribution",
+      "check_name": "encounters with no reason and no condition",
+      "severity": "info",
+      "status": "INFO",
+      "metric_value": 10.47,
+      "unit": "%",
+      "details": null
+    },
+    {
+      "category": "distribution",
+      "check_name": "max conditions per encounter",
+      "severity": "info",
+      "status": "INFO",
+      "metric_value": 7.0,
+      "unit": "conditions",
+      "details": null
+    },
+    {
+      "category": "distribution",
+      "check_name": "mean conditions per encounter with conditions",
+      "severity": "info",
+      "status": "INFO",
+      "metric_value": 1.54,
+      "unit": "conditions",
+      "details": null
+    },
+    {
+      "category": "distribution",
+      "check_name": "reason coverage by encounter class",
+      "severity": "info",
+      "status": "INFO",
+      "metric_value": null,
+      "unit": null,
+      "details": "ambulatory: 3562/3691; emergency: 195/278; hospice: 13/18; inpatient: 116/116; outpatient: 297/841; snf: 19/19; urgentcare: 0/377; virtual: 21/21; wellness: 17/1525"
+    },
+    {
+      "category": "domain",
+      "check_name": "encounter class distribution",
+      "severity": "info",
+      "status": "INFO",
+      "metric_value": null,
+      "unit": null,
+      "details": "ambulatory=3691, emergency=278, hospice=18, inpatient=116, outpatient=841, snf=19, urgentcare=377, virtual=21, wellness=1525"
+    },
+    {
+      "category": "domain",
+      "check_name": "item type distribution",
+      "severity": "info",
+      "status": "INFO",
+      "metric_value": null,
+      "unit": null,
+      "details": "allergy=139, care_plan=387, condition=4453, device=744, imaging_study=12227, immunization=1753, medication=4686, observation=94255, procedure=18878, supply=3590"
+    },
+    {
+      "category": "manifest",
+      "check_name": "latest loader run",
+      "severity": "info",
+      "status": "INFO",
+      "metric_value": 14.0,
+      "unit": "files",
+      "details": "allergies.csv (139 rows), careplans.csv (387 rows), claims.csv (11572 rows), claims_transactions.csv (133264 rows), conditions.csv (4453 rows), devices.csv (744 rows), encounters.csv (6886 rows), imaging_studies.csv (12227 rows), immunizations.csv (1753 rows), medications.csv (4686 rows), observations.csv (94255 rows), patients.csv (118 rows), procedures.csv (18878 rows), supplies.csv (3590 rows)"
+    },
+    {
+      "category": "temporal",
+      "check_name": "encounters with open stop",
+      "severity": "info",
+      "status": "INFO",
+      "metric_value": 0.0,
+      "unit": "rows",
+      "details": null
+    },
+    {
+      "category": "temporal",
+      "check_name": "items starting after encounter stop",
+      "severity": "info",
+      "status": "INFO",
+      "metric_value": 8546.0,
+      "unit": "rows",
+      "details": null
+    },
+    {
+      "category": "temporal",
+      "check_name": "items starting before encounter",
+      "severity": "info",
+      "status": "INFO",
+      "metric_value": 8310.0,
+      "unit": "rows",
+      "details": null
+    },
+    {
+      "category": "volume",
+      "check_name": "claim lines",
+      "severity": "info",
+      "status": "INFO",
+      "metric_value": 133264.0,
+      "unit": "rows",
+      "details": null
+    },
+    {
+      "category": "volume",
+      "check_name": "claims",
+      "severity": "info",
+      "status": "INFO",
+      "metric_value": 11572.0,
+      "unit": "rows",
+      "details": null
+    },
+    {
+      "category": "volume",
+      "check_name": "clinical items",
+      "severity": "info",
+      "status": "INFO",
+      "metric_value": 141112.0,
+      "unit": "rows",
+      "details": null
+    },
+    {
+      "category": "volume",
+      "check_name": "conditions",
+      "severity": "info",
+      "status": "INFO",
+      "metric_value": 4453.0,
+      "unit": "rows",
+      "details": null
+    },
+    {
+      "category": "volume",
+      "check_name": "encounters",
+      "severity": "info",
+      "status": "INFO",
+      "metric_value": 6886.0,
+      "unit": "rows",
+      "details": null
+    },
+    {
+      "category": "volume",
+      "check_name": "medications",
+      "severity": "info",
+      "status": "INFO",
+      "metric_value": 4686.0,
+      "unit": "rows",
+      "details": null
+    },
+    {
+      "category": "volume",
+      "check_name": "observations",
+      "severity": "info",
+      "status": "INFO",
+      "metric_value": 94255.0,
+      "unit": "rows",
+      "details": null
+    },
+    {
+      "category": "volume",
+      "check_name": "patients",
+      "severity": "info",
+      "status": "INFO",
+      "metric_value": 118.0,
+      "unit": "rows",
+      "details": null
+    },
+    {
+      "category": "volume",
+      "check_name": "procedures",
+      "severity": "info",
+      "status": "INFO",
+      "metric_value": 18878.0,
+      "unit": "rows",
+      "details": null
+    }
+  ]
+}

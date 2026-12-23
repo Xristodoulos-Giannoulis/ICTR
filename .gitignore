@@ -6,6 +6,12 @@ thesis.txt
 # Local dataset (keep on disk, not in the repo)
 synthea/
 
+# Generated databases and exports
+*.duckdb
+*.duckdb.wal
+*.parquet
+data/
+
 # Personal progress scratch file
 prog_for_me.txt
 
