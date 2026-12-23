@@ -3,6 +3,9 @@ ICTR_Thesis_Discussion.pdf
 make_ictr_pdf.py
 thesis.txt
 
+# Local dataset (keep on disk, not in the repo)
+synthea/
+
 # Python / tooling leftovers
 __pycache__/
 *.pyc
